@@ -5,7 +5,7 @@
 
 ## 1. HGF-Stem
 
-### 1.1 中文（详细版）
+### 1.1 中文
 
 HGF-Stem 采用双分支、两阶段递进式结构实现逐级下采样，最终输出为输入的 1/4 分辨率。
 
@@ -13,7 +13,7 @@ HGF-Stem 采用双分支、两阶段递进式结构实现逐级下采样，最�
 
 选择 Haar 小波的原因有三点：其一，它是最简单的正交基，形式简洁、易于实现；其二，其 2 倍空间下采样与频带分解在同一次操作中完成，不额外引入独立的分辨率变换环节；其三，四个子带直接对应水平、垂直与对角方向的边缘响应，与病害斑点的方向性纹理高度契合。此外，小波变换本身不含任何可学习参数，模块的自适应能力全部集中于四个频带门控系数，因此在不增加额外计算开销的前提下获得了频率选择性。
 
-### 1.2 English (Detailed Version)
+### 1.2 English
 
 HGF-Stem adopts a dual-branch, two-stage progressive architecture that downsamples the input to one quarter of its original resolution.
 
@@ -25,7 +25,7 @@ The Haar wavelet is chosen for three reasons. First, it is the simplest orthogon
 
 ## 2. AMG
 
-### 2.1 中文（详细版）
+### 2.1 中文
 
 AMG 单元以轻量化重参数化深度卷积组合 RepDWConv（Re-parameterized Depthwise Convolution）为基础构建多尺度分支，多个分支并行后经分支级门控加权、拼接融合，使同一层同时具备多个尺度的感受野。
 
@@ -37,7 +37,7 @@ AMG 单元以轻量化重参数化深度卷积组合 RepDWConv（Re-parameterize
 
 由此，RepDWConv 在训练阶段以三条并行路径的形式存在、表达能力强，推理阶段可将三条路径的卷积核与偏置合并为单个卷积，不增加部署时的开销。
 
-### 2.2 English (Detailed Version)
+### 2.2 English
 
 The AMG unit is built on RepDWConv (Re-parameterized Depthwise Convolution), a lightweight re-parameterized depthwise composition, which serves as the basis of its multi-scale branches. Several branches run in parallel, are weighted by branch-level gates and fused by concatenation, so that one layer simultaneously covers multiple receptive fields.
 
