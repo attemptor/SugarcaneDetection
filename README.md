@@ -57,8 +57,8 @@ Consequently, RepDWConv exists as three parallel paths in the training phase, wh
 
 本工作使用的数据来自 Kaggle 平台公开的甘蔗病害数据集
 
-1. 甘蔗叶片病害基础数据集，用于叶片级病害分类与检测的模型构建与评测。来源：Nirmal Sankalana. *Sugarcane Leaf Disease Dataset* [DS/OL]. Kaggle. 访问日期：2026-09-04. https://www.kaggle.com/datasets/nirmalsankalana/sugarcane-leaf-disease-dataset
-2. 甘蔗植株病害大规模数据集，用于提供更大规模、更贴近田间场景的植株级病害图像。来源：Akilesh. *Sugarcane Plant Diseases Dataset* [DS/OL]. Kaggle. 访问日期：2026-09-04. https://www.kaggle.com/datasets/akilesh253/sugarcane-plant-diseases-dataset
+1. 甘蔗叶片病害基础数据集，用于叶片级病害分类与检测的模型构建与评测。来源：Nirmal Sankalana. *Sugarcane Leaf Disease Dataset* [DS/OL]. Kaggle.  https://www.kaggle.com/datasets/nirmalsankalana/sugarcane-leaf-disease-dataset
+2. 甘蔗植株病害大规模数据集，用于提供更大规模、更贴近田间场景的植株级病害图像。来源：Akilesh. *Sugarcane Plant Diseases Dataset* [DS/OL]. Kaggle.  https://www.kaggle.com/datasets/akilesh253/sugarcane-plant-diseases-dataset
 
 两个数据集的版权归原作者所有，使用时请遵循各数据集页面所列的许可条款。仓库中的 `Datasets` 目录为基于上述公开数据集整理后的图像与标注，仅用于学术研究目的。
 
