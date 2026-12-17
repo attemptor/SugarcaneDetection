@@ -1,5 +1,88 @@
 # 核心模块与数据来源 / Core Modules and Data Sources
 
+## 0. 项目结构 / Project Structure
+
+### 0.1 中文
+
+```text
+SugarcaneDetection/
+├── README.md
+├── CoreCode/
+│   ├── HGFStem.py
+│   ├── C3AMG.py
+│   ├── Conv.py
+│   ├── SPPF.py
+│   ├── C2PSA.py
+│   ├── Anchor-free Detection.py
+│   └── Model_Detection.py
+├── Datasets/
+│   ├── images/                     # 图像
+│   └── labels/                     # 标注文件
+└── weights/
+    ├── comparison/                 # 对比实验模型的权重文件
+    └── deploy/                     # 基线与HAM模型
+```
+
+各文件与文件夹的作用：
+
+| 路径 | 作用 |
+| --- | --- |
+| `./README.md` | 仓库说明文档，包含项目结构、模块原理与数据来源，中英双语。 |
+| `./CoreCode/` | 自研核心模块的独立实现目录。所有文件均为即插即用模块。 |
+| `./CoreCode/HGFStem.py` | HGF-Stem 下采样模块，采用双分支、两阶段递进式结构。 |
+| `./CoreCode/C3AMG.py` | AMG 单元及其与 C3 集成的 C3AMG（`_RepDWLite` 重参数化深度卷积、`_BranchSEGate` 分支级门控、`AMG`、`_C3kAMG`、`C3AMG`）。 |
+| `./CoreCode/Conv.py` | 卷积基础模块集合，包含 `autopad`、`Conv`、`Conv2`、`LightConv`、`DWConv`、`DSConv`、`DWConvTranspose2d`、`ConvTranspose`、`Focus`、`GhostConv`、`RepConv`。 |
+| `./CoreCode/SPPF.py` | SPPF（Spatial Pyramid Pooling - Fast）空间金字塔快速池化模块。 |
+| `./CoreCode/C2PSA.py` | C2PSA 注意力模块，包含 `Attention`、`PSABlock`、`C2PSA` 三个组件。 |
+| `./CoreCode/Anchor-free Detection.py` | 无锚框检测头 `AnchorFreeDetect`。 |
+| `./CoreCode/Model_Detection.py` |  模型性能评测脚本，完成推理与后处理，计算 P、R、mAP50、mAP75、mAP50-95，并可将结果导出为 CSV。 |
+| `./Datasets/` | 数据集目录，由公开数据集整理而来，仅供学术研究使用。 |
+| `./Datasets/images/` | 图像文件。 |
+| `./Datasets/labels/` | 标注文件，与 `images` 中的图像一一对应。 |
+| `./weights/` | 权重文件目录。 |
+| `./weights/comparison/` | 对比实验所用的模型权重文件，覆盖YOLO的n/s/m/l规模。 |
+| `./weights/deploy/` | 基线与HAM模型。 |
+
+### 0.2 English
+
+```text
+SugarcaneDetection/
+├── README.md
+├── CoreCode/
+│   ├── HGFStem.py
+│   ├── C3AMG.py
+│   ├── Conv.py
+│   ├── SPPF.py
+│   ├── C2PSA.py
+│   ├── Anchor-free Detection.py
+│   └── Model_Detection.py
+├── Datasets/
+│   ├── images/                     # images
+│   └── labels/                     # annotation files
+└── weights/
+    ├── comparison/                 # weight files of the models used in the comparison experiments
+    └── deploy/                     # baseline and HAM models
+```
+
+Role of each file and folder:
+
+| Path | Role |
+| --- | --- |
+| `./README.md` | Repository documentation covering the project structure, module principles and data sources, in Chinese and English. |
+| `./CoreCode/` | Directory holding the self-developed core modules. Every file is a plug-and-play module. |
+| `./CoreCode/HGFStem.py` | The HGF-Stem downsampling module, built as a dual-branch, two-stage progressive structure. |
+| `./CoreCode/C3AMG.py` | The AMG unit and its C3-integrated form C3AMG (`_RepDWLite` re-parameterized depthwise convolution, `_BranchSEGate` branch-level gating, `AMG`, `_C3kAMG`, `C3AMG`). |
+| `./CoreCode/Conv.py` | Collection of basic convolution modules, including `autopad`, `Conv`, `Conv2`, `LightConv`, `DWConv`, `DSConv`, `DWConvTranspose2d`, `ConvTranspose`, `Focus`, `GhostConv` and `RepConv`. |
+| `./CoreCode/SPPF.py` | The SPPF (Spatial Pyramid Pooling - Fast) module. |
+| `./CoreCode/C2PSA.py` | The C2PSA attention module, containing the `Attention`, `PSABlock` and `C2PSA` components. |
+| `./CoreCode/Anchor-free Detection.py` | The anchor-free detection head `AnchorFreeDetect`. |
+| `./CoreCode/Model_Detection.py` | Model performance evaluation script that performs inference and post-processing, reports P, R, mAP50, mAP75 and mAP50-95, and can export the results to a CSV file. |
+| `./Datasets/` | Dataset directory organised from public datasets, provided for academic research only. |
+| `./Datasets/images/` | Image files. |
+| `./Datasets/labels/` | Annotation files that correspond one-to-one to the images in `images`. |
+| `./weights/` | Directory of weight files. |
+| `./weights/comparison/` | Weight files of the models used in the comparison experiments, covering the n/s/m/l scales of YOLO. |
+| `./weights/deploy/` | Baseline and HAM models. |
 
 ---
 
