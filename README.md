@@ -31,7 +31,7 @@ SugarcaneDetection/
 | 路径 | 作用 |
 | --- | --- |
 | `./README.md` | 仓库说明文档，包含项目结构、模块原理与数据来源，中英双语。 |
-| `./CoreCode/` | 自研核心模块的独立实现目录。所有文件均为即插即用模块。 |
+| `./CoreCode/` | 核心模块的独立实现目录。所有文件均为即插即用模块。 |
 | `./CoreCode/HGFStem.py` | HGF-Stem 下采样模块，采用双分支、两阶段递进式结构。 |
 | `./CoreCode/C3AMG.py` | AMG 单元及其与 C3 集成的 C3AMG（`_RepDWLite` 重参数化深度卷积、`_BranchSEGate` 分支级门控、`AMG`、`_C3kAMG`、`C3AMG`）。 |
 | `./CoreCode/Conv.py` | 卷积基础模块集合，包含 `autopad`、`Conv`、`Conv2`、`LightConv`、`DWConv`、`DSConv`、`DWConvTranspose2d`、`ConvTranspose`、`Focus`、`GhostConv`、`RepConv`。 |
@@ -78,7 +78,7 @@ Role of each file and folder:
 | Path | Role |
 | --- | --- |
 | `./README.md` | Repository documentation covering the project structure, module principles and data sources, in Chinese and English. |
-| `./CoreCode/` | Directory holding the self-developed core modules. Every file is a plug-and-play module. |
+| `./CoreCode/` | Directory holding the core modules. Every file is a plug-and-play module. |
 | `./CoreCode/HGFStem.py` | The HGF-Stem downsampling module, built as a dual-branch, two-stage progressive structure. |
 | `./CoreCode/C3AMG.py` | The AMG unit and its C3-integrated form C3AMG (`_RepDWLite` re-parameterized depthwise convolution, `_BranchSEGate` branch-level gating, `AMG`, `_C3kAMG`, `C3AMG`). |
 | `./CoreCode/Conv.py` | Collection of basic convolution modules, including `autopad`, `Conv`, `Conv2`, `LightConv`, `DWConv`, `DSConv`, `DWConvTranspose2d`, `ConvTranspose`, `Focus`, `GhostConv` and `RepConv`. |
