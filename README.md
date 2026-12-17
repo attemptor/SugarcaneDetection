@@ -18,9 +18,12 @@ SugarcaneDetection/
 ├── Datasets/
 │   ├── images/                     # 图像
 │   └── labels/                     # 标注文件
+├── improve/                        # 基线模型和改进模型以及模型逐类评测结果
+│   └── test subset/
+│       ├── images/                 # 测试子集图像
+│       └── labels/                 # 测试子集标注
 └── weights/
-    ├── comparison/                 # 对比实验模型的权重文件
-    └── deploy/                     # 基线与HAM模型
+    └──comparison/                 # 对比实验模型的权重文件
 ```
 
 各文件与文件夹的作用：
@@ -39,9 +42,12 @@ SugarcaneDetection/
 | `./Datasets/` | 数据集目录，由公开数据集整理而来，仅供学术研究使用。 |
 | `./Datasets/images/` | 图像文件。 |
 | `./Datasets/labels/` | 标注文件，与 `images` 中的图像一一对应。 |
+| `./improve/` | 改进实验目录，存放基线模型与改进模型（HAM）的权重及评测结果。 |
+| `./improve/test subset/` | 可公开的测试子集，下文表格中的全部指标均在此子集上测得。 |
+| `./improve/test subset/images/` | 测试子集图像，共 367 张，均取自训练前提前划分的独立图像。 |
+| `./improve/test subset/labels/` | 测试子集标注，共 367 个 YOLO 格式 txt，与图像一一对应。 |
 | `./weights/` | 权重文件目录。 |
 | `./weights/comparison/` | 对比实验所用的模型权重文件，覆盖YOLO的n/s/m/l规模。 |
-| `./weights/deploy/` | 基线与HAM模型。 |
 
 ### 0.2 English
 
@@ -59,9 +65,12 @@ SugarcaneDetection/
 ├── Datasets/
 │   ├── images/                     # images
 │   └── labels/                     # annotation files
+├── improve/                        # baseline model, improved model and per-class evaluation results
+│   └── test subset/
+│       ├── images/                 # test-subset images
+│       └── labels/                 # test-subset annotations
 └── weights/
-    ├── comparison/                 # weight files of the models used in the comparison experiments
-    └── deploy/                     # baseline and HAM models
+    └── comparison/                 # weight files of the models used in the comparison experiments
 ```
 
 Role of each file and folder:
@@ -80,9 +89,12 @@ Role of each file and folder:
 | `./Datasets/` | Dataset directory organised from public datasets, provided for academic research only. |
 | `./Datasets/images/` | Image files. |
 | `./Datasets/labels/` | Annotation files that correspond one-to-one to the images in `images`. |
+| `./improve/` | Directory of the improvement experiments, holding the weights and evaluation results of the baseline model and the improved model (HAM). |
+| `./improve/test subset/` | The publicly available test subset; every metric reported in the tables below is measured on this subset. |
+| `./improve/test subset/images/` | 367 test-subset images, all taken from independent images split out before training. |
+| `./improve/test subset/labels/` | 367 YOLO-format annotation files, corresponding one-to-one to the images. |
 | `./weights/` | Directory of weight files. |
 | `./weights/comparison/` | Weight files of the models used in the comparison experiments, covering the n/s/m/l scales of YOLO. |
-| `./weights/deploy/` | Baseline and HAM models. |
 
 ---
 
@@ -153,3 +165,36 @@ The data used in this work come from publicly available sugarcane disease datase
 2. The large-scale sugarcane plant disease dataset, which provides a larger volume of plant-level disease images closer to field conditions. Source: Akilesh. *Sugarcane Plant Diseases Dataset* [DS/OL]. Kaggle. Accessed: 2026-09-04. https://www.kaggle.com/datasets/akilesh253/sugarcane-plant-diseases-dataset
 
 Copyright of both datasets belongs to their original authors; please follow the license terms stated on each dataset page. The `Datasets` directory in this repository contains images and annotations organised from the public datasets above and is provided for academic research only.
+
+---
+
+## 4. 改进模型对比 / Improved Model Comparison
+
+### 4.1 中文
+
+为验证由 HGF-Stem 与 AMG 构成的改进模型（记为 HAM）的作用，在相同训练配置下将其与基线模型（Base）进行对比。对比所用的模型文件与评测明细均存放于 `./improve/`。
+
+评测在 `./improve/test subset/` 提供的测试子集上完成，该子集共 367 张图像、367 个标注文件、491 个目标实例，覆盖全部 7 个类别。需要特别强调：**该子集中的图像都是在训练之前提前划分出来的独立图像，均未参与任何训练过程，也不存在于训练集中**。因此下文报告的指标反映的是模型在未见数据上的泛化能力，而非训练集上的拟合结果。
+
+整体指标（%）：
+
+| 模型 | P | R | F1 | mAP50 | mAP75 | mAP50-95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Base | 94.12 | 89.00 | 91.49 | 93.63 | 83.90 | 78.93 |
+| HAM | 96.14 | 94.74 | 95.43 | 97.36 | 90.84 | 85.27 |
+| 提升 | +2.02 | +5.74 | +3.95 | +3.73 | +6.94 | +6.34 |
+
+
+### 4.2 English
+
+To verify the effect of the improved model formed by HGF-Stem and AMG (denoted HAM), it is compared with the baseline model (Base) under identical training settings. The model files and evaluation details used in the comparison are stored in `./improve/`.
+
+The evaluation is carried out on the test subset provided in `./improve/test subset/`, which contains 367 images, 367 annotation files and 491 object instances covering all 7 classes. It should be emphasised that **every image in this subset was split out as an independent image before training, took no part in any training process, and is absent from the training set**. The metrics reported below therefore reflect generalisation to unseen data rather than fitting on the training set.
+
+Overall metrics (%):
+
+| Model | P | R | F1 | mAP50 | mAP75 | mAP50-95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Base | 94.12 | 89.00 | 91.49 | 93.63 | 83.90 | 78.93 |
+| HAM | 96.14 | 94.74 | 95.43 | 97.36 | 90.84 | 85.27 |
+| Gain | +2.02 | +5.74 | +3.95 | +3.73 | +6.94 | +6.34 |

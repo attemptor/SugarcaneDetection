@@ -11,9 +11,9 @@ import numpy as np
 import yaml
 
 # ============================ [Config] ============================
-ONNX_MODEL = r"/root/autodl-tmp/ONNX/Base.onnx"
-DATA = r"/root/Ultralytics_3163014336/ultralytics/cfg/datasets/Sugarcane.yaml"
-SPLIT = "val"
+ONNX_MODEL = r"../improve/Base.onnx"
+DATA = r"./Sugarcane.yaml"
+SPLIT = "test"
 IMGSZ = 640
 BATCH = 8            # automatically reduced to 1 for a static onnx batch
 CONF = None          
@@ -22,7 +22,7 @@ MAX_DET = 300
 DEVICE = "cuda"       # "cpu" or "cuda" (requires onnxruntime-gpu)
 PRINT_PER_CLASS = True
 SAVE_CSV = True
-CSV_PATH = "val_onnx_only.csv"
+CSV_PATH = "Base.csv"
 # ====================================================================
 IMG_SUFFIX = {".bmp", ".dng", ".jpeg", ".jpg", ".mpo", ".png", ".tif", ".tiff", ".webp", ".pfm"}
 PAD_VALUE = 114
