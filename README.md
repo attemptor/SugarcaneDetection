@@ -24,7 +24,6 @@ SugarcaneDetection/
 │       ├── images/                 # 测试子集图像
 │       └── labels/                 # 测试子集标注
 ├── tools/                          # 模型转换工具
-│   └── onnx2ncnn.exe               # ONNX 转 NCNN 的转换工具
 └── weights/
     └──comparison/                 # 对比实验模型的权重文件
 ```
@@ -51,7 +50,6 @@ SugarcaneDetection/
 | `./improve/test subset/images/` | 测试子集图像，共 367 张，均取自训练前提前划分的独立图像。 |
 | `./improve/test subset/labels/` | 测试子集标注，共 367 个 YOLO 格式 txt，与图像一一对应。 |
 | `./tools/` | 模型转换工具目录。 |
-| `./tools/onnx2ncnn.exe` | 将 ONNX 模型转换为 NCNN 模型的转换工具，用于端侧部署。 |
 | `./weights/` | 权重文件目录。 |
 | `./weights/comparison/` | 对比实验所用的模型权重文件，覆盖YOLO的n/s/m/l规模。 |
 
@@ -77,7 +75,6 @@ SugarcaneDetection/
 │       ├── images/                 # test-subset images
 │       └── labels/                 # test-subset annotations
 ├── tools/                          # model conversion tools
-│   └── onnx2ncnn.exe               # ONNX to NCNN converter
 └── weights/
     └──comparison/                  # weight files of the models used in the comparison experiments
 ```
@@ -104,7 +101,6 @@ Role of each file and folder:
 | `./improve/test subset/images/` | 367 test-subset images, all taken from independent images split out before training. |
 | `./improve/test subset/labels/` | 367 YOLO-format annotation files, corresponding one-to-one to the images. |
 | `./tools/` | Directory of model conversion tools. |
-| `./tools/onnx2ncnn.exe` | Converter that turns ONNX models into NCNN models for on-device deployment. |
 | `./weights/` | Directory of weight files. |
 | `./weights/comparison/` | Weight files of the models used in the comparison experiments, covering the n/s/m/l scales of YOLO. |
 
