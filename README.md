@@ -15,6 +15,7 @@ SugarcaneDetection/
 │   ├── C2PSA.py
 │   ├── Anchor-free Detection.py
 │   └── Model_Detection.py
+├── Android/                        # 安卓端部署检测模型的核心代码
 ├── Datasets/
 │   ├── images/                     # 图像
 │   └── labels/                     # 标注文件
@@ -22,6 +23,8 @@ SugarcaneDetection/
 │   └── test subset/
 │       ├── images/                 # 测试子集图像
 │       └── labels/                 # 测试子集标注
+├── tools/                          # 模型转换工具
+│   └── onnx2ncnn.exe               # ONNX 转 NCNN 的转换工具
 └── weights/
     └──comparison/                 # 对比实验模型的权重文件
 ```
@@ -39,6 +42,7 @@ SugarcaneDetection/
 | `./CoreCode/C2PSA.py` | C2PSA 注意力模块，包含 `Attention`、`PSABlock`、`C2PSA` 三个组件。 |
 | `./CoreCode/Anchor-free Detection.py` | 无锚框检测头 `AnchorFreeDetect`。 |
 | `./CoreCode/Model_Detection.py` |  模型性能评测脚本，完成推理与后处理，计算 P、R、mAP50、mAP75、mAP50-95，并可将结果导出为 CSV。 |
+| `./Android/` | 安卓端部署检测模型的核心代码。 |
 | `./Datasets/` | 数据集目录，由公开数据集整理而来，仅供学术研究使用。 |
 | `./Datasets/images/` | 图像文件。 |
 | `./Datasets/labels/` | 标注文件，与 `images` 中的图像一一对应。 |
@@ -46,6 +50,8 @@ SugarcaneDetection/
 | `./improve/test subset/` | 可公开的测试子集，下文表格中的全部指标均在此子集上测得。 |
 | `./improve/test subset/images/` | 测试子集图像，共 367 张，均取自训练前提前划分的独立图像。 |
 | `./improve/test subset/labels/` | 测试子集标注，共 367 个 YOLO 格式 txt，与图像一一对应。 |
+| `./tools/` | 模型转换工具目录。 |
+| `./tools/onnx2ncnn.exe` | 将 ONNX 模型转换为 NCNN 模型的转换工具，用于端侧部署。 |
 | `./weights/` | 权重文件目录。 |
 | `./weights/comparison/` | 对比实验所用的模型权重文件，覆盖YOLO的n/s/m/l规模。 |
 
@@ -62,6 +68,7 @@ SugarcaneDetection/
 │   ├── C2PSA.py
 │   ├── Anchor-free Detection.py
 │   └── Model_Detection.py
+├── Android/                        # core code of the on-device Android deployment
 ├── Datasets/
 │   ├── images/                     # images
 │   └── labels/                     # annotation files
@@ -69,8 +76,10 @@ SugarcaneDetection/
 │   └── test subset/
 │       ├── images/                 # test-subset images
 │       └── labels/                 # test-subset annotations
+├── tools/                          # model conversion tools
+│   └── onnx2ncnn.exe               # ONNX to NCNN converter
 └── weights/
-    └── comparison/                 # weight files of the models used in the comparison experiments
+    └──comparison/                  # weight files of the models used in the comparison experiments
 ```
 
 Role of each file and folder:
@@ -86,6 +95,7 @@ Role of each file and folder:
 | `./CoreCode/C2PSA.py` | The C2PSA attention module, containing the `Attention`, `PSABlock` and `C2PSA` components. |
 | `./CoreCode/Anchor-free Detection.py` | The anchor-free detection head `AnchorFreeDetect`. |
 | `./CoreCode/Model_Detection.py` | Model performance evaluation script that performs inference and post-processing, reports P, R, mAP50, mAP75 and mAP50-95, and can export the results to a CSV file. |
+| `./Android/` | Core code of the on-device Android deployment of the detection models. |
 | `./Datasets/` | Dataset directory organised from public datasets, provided for academic research only. |
 | `./Datasets/images/` | Image files. |
 | `./Datasets/labels/` | Annotation files that correspond one-to-one to the images in `images`. |
@@ -93,6 +103,8 @@ Role of each file and folder:
 | `./improve/test subset/` | The publicly available test subset; every metric reported in the tables below is measured on this subset. |
 | `./improve/test subset/images/` | 367 test-subset images, all taken from independent images split out before training. |
 | `./improve/test subset/labels/` | 367 YOLO-format annotation files, corresponding one-to-one to the images. |
+| `./tools/` | Directory of model conversion tools. |
+| `./tools/onnx2ncnn.exe` | Converter that turns ONNX models into NCNN models for on-device deployment. |
 | `./weights/` | Directory of weight files. |
 | `./weights/comparison/` | Weight files of the models used in the comparison experiments, covering the n/s/m/l scales of YOLO. |
 
@@ -161,8 +173,8 @@ Consequently, RepDWConv exists as three parallel paths in the training phase, wh
 
 The data used in this work come from publicly available sugarcane disease datasets on Kaggle.
 
-1. The sugarcane leaf disease dataset, used to build and evaluate the leaf-level disease classification and detection models. Source: Nirmal Sankalana. *Sugarcane Leaf Disease Dataset* [DS/OL]. Kaggle. Accessed: 2026-09-04. https://www.kaggle.com/datasets/nirmalsankalana/sugarcane-leaf-disease-dataset
-2. The large-scale sugarcane plant disease dataset, which provides a larger volume of plant-level disease images closer to field conditions. Source: Akilesh. *Sugarcane Plant Diseases Dataset* [DS/OL]. Kaggle. Accessed: 2026-09-04. https://www.kaggle.com/datasets/akilesh253/sugarcane-plant-diseases-dataset
+1. The sugarcane leaf disease dataset, used to build and evaluate the leaf-level disease classification and detection models. Source: Nirmal Sankalana. *Sugarcane Leaf Disease Dataset* [DS/OL]. Kaggle. https://www.kaggle.com/datasets/nirmalsankalana/sugarcane-leaf-disease-dataset
+2. The large-scale sugarcane plant disease dataset, which provides a larger volume of plant-level disease images closer to field conditions. Source: Akilesh. *Sugarcane Plant Diseases Dataset* [DS/OL]. Kaggle. https://www.kaggle.com/datasets/akilesh253/sugarcane-plant-diseases-dataset
 
 Copyright of both datasets belongs to their original authors; please follow the license terms stated on each dataset page. The `Datasets` directory in this repository contains images and annotations organised from the public datasets above and is provided for academic research only.
 
@@ -198,3 +210,153 @@ Overall metrics (%):
 | Base | 94.12 | 89.00 | 91.49 | 93.63 | 83.90 | 78.93 |
 | HAM | 96.14 | 94.74 | 95.43 | 97.36 | 90.84 | 85.27 |
 | Gain | +2.02 | +5.74 | +3.95 | +3.73 | +6.94 | +6.34 |
+
+---
+
+## 5. 模型部署 / Model Deployment
+
+### 5.1 中文
+
+模型已在小米 17 Pro Max 智能手机（Android 17，API 37）上完成部署并测试成功。实时检测模式下，两种模型的帧率区间如下：
+
+| 模型 | CPU 端帧率（帧/s） | GPU 端帧率（帧/s） |
+| --- | --- | --- |
+| Base | 3.81–22.09 | 8.69–26.53 |
+| HAM | 9.82–24.37 | 15.13–32.89 |
+
+帧率以区间形式给出，随画面内目标数量动态波动：目标数量越多，后处理与检测框绘制的开销越大，帧率相应下降。
+
+模型转换工具存放于 `./tools/` 目录。端侧推理基于腾讯开源框架 ncnn 实现，项目地址：https://github.com/Tencent/ncnn。
+
+安卓端部署检测模型的核心代码存放于 `./Android/` 文件夹。
+
+需要说明的是，APP 中显示的 FPS 并不是单纯的推理耗时，而是整条处理管线的循环帧率，其时间开销覆盖图像像素格式转换、预处理（图像缩放、归一化处理等）、推理、后处理（解码、坐标还原、绘制检测框）等全部环节。此外，统计时丢弃前 10 个区间作为预热，因此显示值相对瞬时帧率存在一定滞后。计算 FPS 的代码片段如下：
+
+```cpp
+static int draw_fps(cv::Mat& rgb)
+{
+    float avg_fps = 0.f;
+    {
+        static double t0 = 0.f;
+        static float fps_history[10] = {0.f};
+        static int   frame_idx = 0;          
+        double t1 = ncnn::get_current_time();
+        if (t0 == 0.f)
+        {
+            t0 = t1;
+            return 0;                        
+        }
+        frame_idx++;
+        if (frame_idx <= 10)                 // 前10个区间作为预热，丢弃
+        {
+            t0 = t1;                       
+            return 0;
+        }
+        float fps = 1000.f / (t1 - t0);
+        t0 = t1;
+        for (int i = 9; i >= 1; i--)
+        {
+            fps_history[i] = fps_history[i - 1];
+        }
+        fps_history[0] = fps;
+        if (fps_history[9] == 0.f)           
+        {
+            return 0;
+        }
+        for (int i = 0; i < 10; i++)
+        {
+            avg_fps += fps_history[i];
+        }
+        avg_fps /= 10.f;
+    }
+    char text[32];
+    sprintf(text, "FPS=%.2f", avg_fps);
+
+    int baseLine = 0;
+    cv::Size label_size = cv::getTextSize(text, cv::FONT_HERSHEY_SIMPLEX, 0.5, 1, &baseLine);
+
+    int y = 0;
+    int x = rgb.cols - label_size.width;
+
+    cv::rectangle(rgb, cv::Rect(cv::Point(x, y), cv::Size(label_size.width, label_size.height + baseLine)),
+                    cv::Scalar(255, 255, 255), -1);
+
+    cv::putText(rgb, text, cv::Point(x, y + label_size.height),
+                cv::FONT_HERSHEY_SIMPLEX, 0.5, cv::Scalar(0, 0, 0));
+
+    return 0;
+}
+```
+
+### 5.2 English
+
+The models have been deployed and successfully tested on a Xiaomi 17 Pro Max smartphone (Android 17, API 37). In the real-time detection mode, the frame-rate ranges of the two models are as follows:
+
+| Model | CPU frame rate (fps) | GPU frame rate (fps) |
+| --- | --- | --- |
+| Base | 3.81–22.09 | 8.69–26.53 |
+| HAM | 9.82–24.37 | 15.13–32.89 |
+
+The frame rates are reported as ranges because they fluctuate with the number of objects in the scene: the more objects there are, the higher the cost of post-processing and bounding-box drawing, and the lower the frame rate.
+
+The model conversion tools are stored in `./tools/`. On-device inference is built on the open-source framework ncnn by Tencent: https://github.com/Tencent/ncnn.
+
+The core code of the on-device Android deployment of the detection models is stored in the `./Android/` folder.
+
+It should be noted that the FPS shown in the APP is not the pure inference time but the loop frame rate of the whole processing pipeline, whose cost covers pixel-format conversion, preprocessing (resizing, normalisation and so on), inference, and post-processing (decoding, coordinate restoration and bounding-box drawing). In addition, the first 10 intervals are discarded as warm-up, so the displayed value lags the instantaneous frame rate to some extent. The code that computes the FPS is given below:
+
+```cpp
+static int draw_fps(cv::Mat& rgb)
+{
+    float avg_fps = 0.f;
+    {
+        static double t0 = 0.f;
+        static float fps_history[10] = {0.f};
+        static int   frame_idx = 0;
+        double t1 = ncnn::get_current_time();
+        if (t0 == 0.f)
+        {
+            t0 = t1;
+            return 0;
+        }
+        frame_idx++;
+        if (frame_idx <= 10)                 // the first 10 intervals are warm-up and are discarded
+        {
+            t0 = t1;
+            return 0;
+        }
+        float fps = 1000.f / (t1 - t0);
+        t0 = t1;
+        for (int i = 9; i >= 1; i--)
+        {
+            fps_history[i] = fps_history[i - 1];
+        }
+        fps_history[0] = fps;
+        if (fps_history[9] == 0.f)
+        {
+            return 0;
+        }
+        for (int i = 0; i < 10; i++)
+        {
+            avg_fps += fps_history[i];
+        }
+        avg_fps /= 10.f;
+    }
+    char text[32];
+    sprintf(text, "FPS=%.2f", avg_fps);
+
+    int baseLine = 0;
+    cv::Size label_size = cv::getTextSize(text, cv::FONT_HERSHEY_SIMPLEX, 0.5, 1, &baseLine);
+
+    int y = 0;
+    int x = rgb.cols - label_size.width;
+
+    cv::rectangle(rgb, cv::Rect(cv::Point(x, y), cv::Size(label_size.width, label_size.height + baseLine)),
+                    cv::Scalar(255, 255, 255), -1);
+
+    cv::putText(rgb, text, cv::Point(x, y + label_size.height),
+                cv::FONT_HERSHEY_SIMPLEX, 0.5, cv::Scalar(0, 0, 0));
+
+    return 0;
+}
+```
